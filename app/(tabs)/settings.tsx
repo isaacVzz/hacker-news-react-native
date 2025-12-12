@@ -34,7 +34,13 @@ export default function SettingsScreen() {
       "Notifications",
       "We use notifications to alert you about new Hacker News articles that match your interests. You can disable this anytime.",
       [
-        { text: "Not now", style: "cancel" },
+        {
+          text: "Not now",
+          style: "cancel",
+          onPress: async () => {
+            await update({ ...prefs, askedPermission: true, enabled: false });
+          },
+        },
         {
           text: "Allow",
           onPress: async () => {
@@ -42,7 +48,7 @@ export default function SettingsScreen() {
             await update({
               ...prefs,
               askedPermission: true,
-              enabled: res.granted,
+              enabled: res.status === "granted",
             });
           },
         },
@@ -65,10 +71,15 @@ export default function SettingsScreen() {
         <Switch
           value={prefs.enabled}
           onValueChange={async (v) => {
-            if (v && !prefs.askedPermission) {
-              await requestPermission();
-              return;
+            if (v) {
+              const perm = await Notifications.getPermissionsAsync();
+
+              if (perm.status !== "granted") {
+                await requestPermission();
+                return;
+              }
             }
+
             await update({ ...prefs, enabled: v });
           }}
         />
@@ -79,7 +90,7 @@ export default function SettingsScreen() {
       {topics.map((t) => (
         <Pressable
           key={t.value}
-          onPress={() => update({ ...prefs, topic: t.value })}
+          onPress={() => prefs.enabled && update({ ...prefs, topic: t.value })}
           style={{
             paddingVertical: 10,
             paddingHorizontal: 12,

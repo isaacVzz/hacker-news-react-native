@@ -37,10 +37,8 @@ export default function HomeScreen() {
   }, [dispatch]);
 
   useEffect(() => {
-    if (allIds.length === 0) {
-      load();
-    }
-  }, []);
+    load();
+  }, [load]);
 
   const onRefresh = async () => {
     setRefreshing(true);
