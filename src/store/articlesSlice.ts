@@ -33,7 +33,6 @@ export const articlesSlice = createSlice({
     fetchSuccess(state, action: PayloadAction<Article[]>) {
       state.loading = false;
 
-      console.log("delatados", state.deletedIds);
       const filtered = action.payload.filter(
         (a) => !state.deletedIds.includes(a.id)
       );
@@ -58,7 +57,6 @@ export const articlesSlice = createSlice({
       }
       state.favoriteIds = state.favoriteIds.filter((x) => x !== id);
       state.allIds = state.allIds.filter((x) => x !== id);
-      console.log(state.allIds);
     },
     toggleFavorite(state, action: PayloadAction<string>) {
       const id = action.payload;
@@ -71,10 +69,8 @@ export const articlesSlice = createSlice({
     restoreArticle(state, action: PayloadAction<string>) {
       const id = action.payload;
 
-      // quitar de deleted
       state.deletedIds = state.deletedIds.filter((x) => x !== id);
 
-      // si el artículo existe en byId, volver a meterlo en la lista visible
       if (state.byId[id]) {
         const visibleArticles = Object.values(state.byId)
           .filter((a) => !state.deletedIds.includes(a.id))
@@ -87,16 +83,12 @@ export const articlesSlice = createSlice({
     purgeDeleted(state, action: PayloadAction<string>) {
       const id = action.payload;
 
-      // quitar de deleted
       state.deletedIds = state.deletedIds.filter((x) => x !== id);
 
-      // quitar de favoritos por si acaso
       state.favoriteIds = state.favoriteIds.filter((x) => x !== id);
 
-      // quitar de lista visible (por si acaso)
       state.allIds = state.allIds.filter((x) => x !== id);
 
-      // borrar definitivamente del cache
       delete state.byId[id];
     },
   },

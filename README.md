@@ -1,50 +1,128 @@
-# Welcome to your Expo app 👋
+# 📱 Hacker News Mobile Challenge
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+React Native mobile application that fetches and displays Hacker News articles related to **Android** and **iOS**, with offline support, favorites, deleted articles management, and push notifications.
 
-## Get started
+Built as part of a **React Native Developer Challenge**.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## ✨ Features
 
-2. Start the app
+### Core Functionality
 
-   ```bash
-   npx expo start
-   ```
+- 📡 Fetches latest articles from **Hacker News Algolia API**
+- 🔄 Pull-to-refresh
+- 📱 Offline access (last session articles are persisted)
+- 🧾 Articles sorted by date (newest first)
+- 🌐 In-app WebView to read articles
+- 🗑 Swipe to delete articles (persistent)
 
-In the output, you'll find options to open the app in a
+### Enhanced Features
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- ⭐ Mark articles as favorites
+- 📂 Favorites screen
+- 🧹 Deleted articles screen
+- 💾 Persistent state using AsyncStorage
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Push Notifications
 
-## Get a fresh project
+- 🔔 Notification permission request on first launch
+- ⚙️ User preferences:
+  - Android only
+  - iOS only
+  - Both
+  - Disabled
+- ⏱ Background fetch to check for new articles
+- 👉 Tapping a notification opens the article
+- 🧪 **Test notification button** for instant validation during development
 
-When you're ready, run:
+> ℹ️ Background fetch execution is managed by the OS and may not trigger immediately.  
+> A test notification button is provided to validate notification behavior instantly.
 
-```bash
-npm run reset-project
-```
+---
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🛠 Tech Stack
 
-## Learn more
+- **React Native**
+- **Expo (SDK 54)**
+- **TypeScript**
+- **Expo Router**
+- **Redux Toolkit**
+- **AsyncStorage**
+- **Expo Notifications**
+- **Expo Background Fetch**
+- **Jest** (unit testing)
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 📦 API
 
-## Join the community
+Articles are fetched from:
+https://hn.algolia.com/api/v1/search_by_date?query=mobile
 
-Join our community of developers creating universal apps.
+---
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## ▶️ Getting Started
+
+### 1️⃣ Install dependencies
+
+npm install
+
+### 2️⃣ Run the app(Expo Go)
+
+npx expo start
+
+### 3️⃣(optional) iOS/Android Dev Build
+
+npx expo run:ios
+npx expo run:android
+npx expo start --dev-client
+
+### 🔔 Testing Notifications 1. Open the app 2. Go to Settings 3. Enable notifications 4. Select a topic (Android / iOS / Both) 5. Tap “Test notification now” 6. Tap the notification → opens the article
+
+🧪 Tests
+
+Unit tests cover the core business logic (Redux reducer):
+• Favorites toggle behavior
+• Persistent deletion
+• Deleted articles are not re-added on refresh
+• Articles sorted by date
+
+Run test with:
+npm test
+
+### 📁 Project Structure
+
+app/
+├─ (tabs)/
+│ ├─ index.tsx
+│ ├─ favorites.tsx
+│ ├─ deleted.tsx
+│ ├─ settings.tsx
+│ └─ \_layout.tsx
+├─ article/[url].tsx
+└─ \_layout.tsx
+
+src/
+├─ api/
+├─ components/
+├─ notifications/
+├─ services/
+├─ store/
+└─ types/
+
+**tests**/
+└─ articlesSlice.test.ts
+
+### 🧠 Notes & Decisions
+
+    •	Keyword matching is used to determine whether an article is Android or iOS related, as the API does not provide explicit platform tags.
+    •	Deleted articles are persisted to ensure they never reappear on refresh.
+    •	Background fetch timing is controlled by the OS and may vary.
+    •	Unit tests focus on business logic reliability rather than UI snapshots.
+
+### ✅ Status
+
+✔️ All challenge requirements implemented
+✔️ Unit tests included
+✔️ Ready for review
